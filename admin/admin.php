@@ -374,17 +374,19 @@ class WPGeo_Admin {
 		// Find and save the title data
 		if ( isset($_POST['wp_geo_title']) ) {
 			delete_post_meta( $post_id, WPGEO_TITLE_META );
-			if ( ! empty( $_POST['wp_geo_title'] ) ) {
-				add_post_meta( $post_id, WPGEO_TITLE_META, $_POST['wp_geo_title'] );
-				$mydata[WPGEO_TITLE_META] = $_POST['wp_geo_title'];
+			$sanitizedTitle = sanitize_text_field( $_POST['wp_geo_title'] );
+			if ( ! empty( $sanitizedTitle ) ) {
+				add_post_meta( $post_id, WPGEO_TITLE_META, $sanitizedTitle );
+				$mydata[WPGEO_TITLE_META] = $sanitizedTitle;
 			}
 		}
 		
 		// Find and save the marker data
 		if ( isset( $_POST['wp_geo_marker'] ) ) {
-			if ( ! empty($_POST['wp_geo_marker'] ) ) {
-				update_post_meta( $post_id, WPGEO_MARKER_META, $_POST['wp_geo_marker'] );
-				$mydata[WPGEO_MARKER_META] = $_POST['wp_geo_marker'];
+			$sanitizedMarker = sanitize_text_field( $_POST['wp_geo_marker'] );
+			if ( ! empty( $sanitizedMarker ) ) {
+				update_post_meta( $post_id, WPGEO_MARKER_META, $sanitizedMarker );
+				$mydata[WPGEO_MARKER_META] = $sanitizedMarker;
 			} else {
 				delete_post_meta( $post_id, WPGEO_MARKER_META );
 			}
@@ -393,14 +395,23 @@ class WPGeo_Admin {
 		// Find and save the settings data
 		delete_post_meta( $post_id, WPGEO_MAP_SETTINGS_META );
 		$settings = array();
-		if ( isset( $_POST['wpgeo_map_settings_zoom'] ) && ! empty( $_POST['wpgeo_map_settings_zoom'] ) ) {
-			$settings['zoom'] = $_POST['wpgeo_map_settings_zoom'];
+		if ( isset( $_POST['wpgeo_map_settings_zoom'] ) ) {
+			$sanitizedZoom = sanitize_text_field( $_POST['wpgeo_map_settings_zoom'] );
+			if ( ! empty( $sanitizedZoom ) ) {
+				$settings['zoom'] = $sanitizedZoom;
+			}
 		}
-		if ( isset( $_POST['wpgeo_map_settings_type'] ) && ! empty( $_POST['wpgeo_map_settings_type'] ) ) {
-			$settings['type'] = $wpgeo->decode_api_string( $_POST['wpgeo_map_settings_type'], 'maptype' );
+		if ( isset( $_POST['wpgeo_map_settings_type'] ) ) {
+			$sanitizedType = sanitize_text_field( $_POST['wpgeo_map_settings_type'] );
+			if ( ! empty( $sanitizedType ) ) {
+				$settings['type'] = $wpgeo->decode_api_string( $sanitizedType, 'maptype' );
+			}
 		}
-		if ( isset( $_POST['wpgeo_map_settings_centre'] ) && ! empty( $_POST['wpgeo_map_settings_centre'] ) ) {
-			$settings['centre'] = $_POST['wpgeo_map_settings_centre'];
+		if ( isset( $_POST['wpgeo_map_settings_centre'] ) ) {
+			$sanitizedCentre = sanitize_text_field( $_POST['wpgeo_map_settings_centre'] );
+			if ( ! empty( $sanitizedCentre ) ) {
+				$settings['centre'] = $sanitizedCentre;
+			}
 		}
 
 		add_post_meta( $post_id, WPGEO_MAP_SETTINGS_META, $settings );
